@@ -8,7 +8,6 @@ import {
   FolderOpen,
   MessageSquare,
   RotateCcw,
-  Send,
   SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
@@ -43,6 +42,11 @@ import {
   type ShadowConfig,
 } from "./OnboardingCards";
 import { RightWorkbench, type RightMode } from "./RightWorkbench";
+import {
+  OnboardingAssistantComposer,
+  OnboardingAssistantMessages,
+  OnboardingAssistantProvider,
+} from "@/components/patterns/AssistantChatThread";
 
 function BotTurn({ children }: { children: React.ReactNode }) {
   return (
@@ -121,7 +125,6 @@ export function OnboardingPage({
   const [rightMode, setRightMode] = useState<RightMode>(isZlktPreset ? "files" : null);
   const [focusedQuestionId, setFocusedQuestionId] = useState<string | null>(null);
   const [consoleOpen, setConsoleOpen] = useState(false);
-  const [composerText, setComposerText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -258,26 +261,14 @@ export function OnboardingPage({
     setConsoleOpen(false);
   };
 
-  const handleComposerSend = () => {
-    const t = composerText.trim();
-    if (!t) return;
-    setComposerText("");
-    let reply = "收到！可点击上方卡片推进流程，或点右上角「资产档案 / 展开试聊」实时验证效果。";
-    if (/试聊|测试/.test(t)) {
-      setRightMode("trial");
-      reply = "已为你展开右侧「实时沙盒试聊」面板。";
-    } else if (/资产|知识|SOP/.test(t)) {
-      setRightMode("files");
-      reply = "已为你展开右侧「数字人资产档案」面板。";
-    }
-    setCustomMsgs((prev) => [
-      ...prev,
-      { id: `u-${Date.now()}`, role: "user", text: t },
-      { id: `b-${Date.now() + 1}`, role: "bot", text: reply },
-    ]);
+  const handleIntentAction = (intent: "trial" | "files" | "exam") => {
+    if (intent === "trial") setRightMode("trial");
+    else if (intent === "files") setRightMode("files");
+    else if (intent === "exam" && stage === "test") setRightMode("report");
   };
 
   return (
+    <OnboardingAssistantProvider stageLabel={currentMeta.label} onIntentAction={handleIntentAction}>
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       {/* Top Stepper Header */}
       <header className="sticky top-0 z-40 h-[var(--sa-topbar-height)] border-b border-[var(--sa-border-hairline)] bg-[var(--sa-surface-chrome)]">
@@ -559,43 +550,17 @@ export function OnboardingPage({
                 </BotTurn>
               )}
 
-              {customMsgs.map((m) =>
-                m.role === "user" ? (
-                  <div key={m.id} className="flex justify-end animate-sa-in">
-                    <div className="max-w-[78%] rounded-[13px] rounded-se-[4px] bg-primary px-3.5 py-2 text-[13.5px] text-primary-foreground">
-                      {m.text}
-                    </div>
-                  </div>
-                ) : (
-                  <BotTurn key={m.id}>
-                    <BotBubble>{m.text}</BotBubble>
-                  </BotTurn>
-                )
-              )}
+              {customMsgs.map((m) => (
+                <BotTurn key={m.id}>
+                  <BotBubble>{m.text}</BotBubble>
+                </BotTurn>
+              ))}
+              <OnboardingAssistantMessages />
               <div ref={endRef} className="h-2" />
             </div>
           </div>
 
-          <div className="border-t border-[var(--sa-border-hairline)] bg-[var(--sa-surface-chrome)] px-4 py-3">
-            <div className="mx-auto flex max-w-[820px] items-end gap-2.5 rounded-[var(--sa-radius-md)] border border-input bg-card px-3 py-2 focus-within:border-ring focus-within:shadow-[var(--sa-ring-focus)]">
-              <textarea
-                rows={1}
-                value={composerText}
-                onChange={(e) => setComposerText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    handleComposerSend();
-                  }
-                }}
-                placeholder="可直接向轻交付助手提问，例如：「打开资产档案」「展开试聊」…"
-                className="max-h-24 min-h-[24px] flex-1 resize-none border-0 bg-transparent text-[13.5px] text-card-foreground placeholder:text-[var(--sa-ink-placeholder)] outline-none"
-              />
-              <Button variant="primary" size="icon" onClick={handleComposerSend} disabled={!composerText.trim()}>
-                <Send className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
+          <OnboardingAssistantComposer />
         </section>
 
         {/* Desktop Split Right Workbench (>= 1280px xl) */}
@@ -654,5 +619,6 @@ export function OnboardingPage({
         </div>
       </Dialog>
     </div>
+    </OnboardingAssistantProvider>
   );
 }

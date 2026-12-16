@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/sales-agent-icon.svg" />
+    <title>Sales Agent · 智能销售数字人工作台</title>
+    <!-- 防首屏明暗主题与品牌皮肤闪烁（FOUC）前置脚本 -->
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search);
+          var t = p.get("theme") || localStorage.getItem("sa_theme") || "light";
+          var isDark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme:dark)").matches);
+          if (isDark) document.documentElement.classList.add("dark");
+          var b = p.get("brand") || localStorage.getItem("sa_brand") || "sales-agent";
+          if (b && b !== "sales-agent") document.documentElement.setAttribute("data-brand", b);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "./token.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--sa-radius-xs);
+  --radius-md: var(--sa-radius-sm);
+  --radius-lg: var(--sa-radius-md);
+  --radius-xl: var(--sa-radius-lg);
+}
+
+/* 1214 原版字体声明（不加 antialiased，保持 macOS 苹方扎实笔画） */
+@font-face {
+  font-family: system-ui;
+  src: local("PingFang SC");
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+    letter-spacing: 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 14px/1.6 var(--sa-font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+}
+
+@keyframes sa-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sa-in {
+  animation: sa-fade-up 0.24s ease both;
+}
+
+/* WhatsApp / IM 柔和涂鸦聊天底纹（暗黑模式自动降低不透明度） */
+.sa-chat-wallpaper {
+  background-color: var(--sa-canvas);
+  background-image: url("/assets/chat-bg.svg");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+.dark .sa-chat-wallpaper {
+  background-image: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(126, 148, 166, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(126, 148, 166, 0.45);
+}

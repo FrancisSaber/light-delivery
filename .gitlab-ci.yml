@@ -1,0 +1,31 @@
+# GitLab CI · 分支自动构建在线 Demo 预览链接模板（推送 demo/* 分支 1 分钟出在线 URL）
+stages:
+  - verify
+  - preview
+
+variables:
+  PNPM_HOME: "$CI_PROJECT_DIR/.pnpm-store"
+
+verify_gates:
+  stage: verify
+  image: node:22-alpine
+  script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm verify
+
+deploy_branch_preview:
+  stage: preview
+  image: node:22-alpine
+  only:
+    - /^demo\/.*$/
+    - merge_requests
+  script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - VITE_DEFAULT_MOCK=true pnpm build
+    - echo "Preview bundle ready in dist/ — sync to Nginx / Cloudflare Pages for $CI_COMMIT_REF_SLUG"
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 7 days

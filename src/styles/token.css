@@ -1,0 +1,207 @@
+/* ==========================================================================
+ * Sales Agent · 正式生产级 Design Tokens (token.css)
+ * --------------------------------------------------------------------------
+ * 视觉基准：1214_轻交付.html 精确 CSS 数值
+ * 扩展能力：
+ *   1. 三层结构（基础色板 -> 业务语义 -> shadcn/Tailwind @theme）
+ *   2. 预留 .dark 暗黑主题（三阶暗底明度差 + 极细微亮边 + 降饱和语义底）
+ *   3. 预留 [data-brand="hellotosold"] 双品牌皮肤 & 白标主色覆写位
+ * ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 1. Surface & Canvas（画布与三阶表面） */
+  --sa-canvas: #f5f7fa;
+  --sa-surface: #ffffff;
+  --sa-surface-chrome: #fbfdfe;
+  --sa-surface-subtle: #f4f8fb;
+  --sa-surface-hover: #f0f4f8;
+  --sa-surface-muted: #eef3f8;
+  --sa-surface-elevated: #ffffff;
+
+  /* 2. Brand Cool Navy-Blue（1214 轻交付冷海蓝系） */
+  --sa-brand-navy: #0b2842;
+  --sa-brand-navy-hover: #071d31;
+  --sa-brand-primary: #34689c;
+  --sa-brand-primary-hover: #2c587f;
+  --sa-brand-accent: #4e7da7;
+  --sa-brand-soft: #eaf2fa;
+  --sa-brand-soft-border: #a9c6dc;
+  --sa-on-brand: #ffffff;
+
+  /* 3. Text Hierarchy（4 阶冷灰文字） */
+  --sa-ink-primary: #172b3a;
+  --sa-ink-heading: #1e3549;
+  --sa-ink-body: #2c4258;
+  --sa-ink-secondary: #536b80;
+  --sa-ink-muted: #7e94a6;
+  --sa-ink-placeholder: #a3b3bf;
+
+  /* 4. Borders（3 阶边框） */
+  --sa-border-default: #e0e6ed;
+  --sa-border-subtle: #e8eef4;
+  --sa-border-hairline: #eef3f7;
+  --sa-border-input: #d7e2ea;
+  --sa-border-strong: #c2d7e8;
+
+  /* 5. Semantic Status Colors */
+  --sa-success-fg: #2f7d55;
+  --sa-success-bg: #e7f4ec;
+  --sa-success-border: #b5dfc6;
+
+  --sa-warning-fg: #9a6d28;
+  --sa-warning-bg: #f8f0de;
+  --sa-warning-border: #e4cfa2;
+
+  --sa-danger-fg: #b3483f;
+  --sa-danger-bg: #faf0ee;
+  --sa-danger-border: #e5c2bd;
+
+  /* 6. Charts & Diagrams（SVG 专用语义变量，天然支持暗黑模式） */
+  --sa-chart-grid: #e6edf3;
+  --sa-chart-canvas: #f2f7fb;
+  --sa-chart-dot: rgba(120, 152, 177, 0.24);
+  --sa-chart-edge: #7898b1;
+  --sa-chart-branch: #b38a48;
+  --sa-funnel-1: #9db4c7;
+  --sa-funnel-2: #6b93b5;
+  --sa-funnel-3: #235278;
+  --sa-funnel-4: #f0be4a;
+
+  /* 7. Elevation, Radii & Dimensions */
+  --sa-shadow-xs: 0 1px 2px rgba(23, 43, 58, 0.04);
+  --sa-shadow-card: 0 4px 16px rgba(36, 59, 66, 0.055);
+  --sa-shadow-shell: 0 12px 40px rgba(36, 59, 66, 0.06);
+  --sa-shadow-pop: 0 16px 36px rgba(11, 40, 66, 0.12);
+  --sa-ring-focus: 0 0 0 3px rgba(78, 125, 167, 0.16);
+
+  --sa-radius-xs: 6px;
+  --sa-radius-sm: 8px;
+  --sa-radius-md: 12px;
+  --sa-radius-lg: 16px;
+  --sa-radius-pill: 999px;
+
+  --sa-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --sa-font-mono: ui-monospace, monospace;
+  --sa-sidebar-width: 224px;
+  --sa-topbar-height: 54px;
+  --sa-content-max: 1660px;
+  --sa-control-height: 36px;
+
+  /* 8. shadcn/ui Standard Semantic Bridge */
+  --background: var(--sa-canvas);
+  --foreground: var(--sa-ink-primary);
+  --card: var(--sa-surface);
+  --card-foreground: var(--sa-ink-heading);
+  --popover: var(--sa-surface-elevated);
+  --popover-foreground: var(--sa-ink-heading);
+  --primary: var(--sa-brand-primary);
+  --primary-foreground: var(--sa-on-brand);
+  --secondary: var(--sa-surface-subtle);
+  --secondary-foreground: var(--sa-ink-heading);
+  --muted: var(--sa-surface-muted);
+  --muted-foreground: var(--sa-ink-muted);
+  --accent: var(--sa-brand-soft);
+  --accent-foreground: var(--sa-brand-navy);
+  --destructive: var(--sa-danger-fg);
+  --destructive-foreground: #ffffff;
+  --border: var(--sa-border-default);
+  --input: var(--sa-border-input);
+  --ring: var(--sa-brand-accent);
+  --radius: var(--sa-radius-md);
+}
+
+/* ==========================================================================
+ * Dual Brand Skin · HelloToSold（海外清爽蓝皮肤，通过 html[data-brand="hellotosold"] 切换）
+ * ========================================================================== */
+:root[data-brand="hellotosold"] {
+  --sa-canvas: #f6f8fc;
+  --sa-brand-navy: #163459;
+  --sa-brand-navy-hover: #102744;
+  --sa-brand-primary: #2f6fed;
+  --sa-brand-primary-hover: #245bd0;
+  --sa-brand-accent: #4c86f7;
+  --sa-brand-soft: #edf3ff;
+  --sa-brand-soft-border: #bfd4fe;
+  --sa-border-default: #e4eaf2;
+}
+
+/* ==========================================================================
+ * Dark Mode（预留完整暗黑主题 · 权重高于 [data-brand]，确保双品牌+暗黑零白底泄漏）
+ * ========================================================================== */
+:root.dark,
+:root[data-brand].dark {
+  color-scheme: dark;
+
+  --sa-canvas: #0b1117;
+  --sa-surface: #121a23;
+  --sa-surface-chrome: #151f2b;
+  --sa-surface-subtle: #182330;
+  --sa-surface-hover: #1e2b3b;
+  --sa-surface-muted: #1b2634;
+  --sa-surface-elevated: #1c2836;
+
+  --sa-brand-navy: #1e3b5a;
+  --sa-brand-navy-hover: #25496e;
+  --sa-brand-primary: #528dc9;
+  --sa-brand-primary-hover: #649dd6;
+  --sa-brand-accent: #6aa4de;
+  --sa-brand-soft: rgba(82, 141, 201, 0.18);
+  --sa-brand-soft-border: rgba(106, 164, 222, 0.34);
+  --sa-on-brand: #f8fbff;
+
+  --sa-ink-primary: #edf3f9;
+  --sa-ink-heading: #e1ebf5;
+  --sa-ink-body: #c5d4e3;
+  --sa-ink-secondary: #99aec2;
+  --sa-ink-muted: #768ca2;
+  --sa-ink-placeholder: #55687b;
+
+  --sa-border-default: rgba(255, 255, 255, 0.1);
+  --sa-border-subtle: rgba(255, 255, 255, 0.08);
+  --sa-border-hairline: rgba(255, 255, 255, 0.06);
+  --sa-border-input: rgba(255, 255, 255, 0.14);
+  --sa-border-strong: rgba(255, 255, 255, 0.22);
+
+  --sa-success-fg: #5ec28d;
+  --sa-success-bg: rgba(47, 125, 85, 0.2);
+  --sa-success-border: rgba(94, 194, 141, 0.34);
+
+  --sa-warning-fg: #e6b765;
+  --sa-warning-bg: rgba(179, 138, 72, 0.2);
+  --sa-warning-border: rgba(230, 183, 101, 0.34);
+
+  --sa-danger-fg: #e57d75;
+  --sa-danger-bg: rgba(179, 72, 63, 0.22);
+  --sa-danger-border: rgba(229, 125, 117, 0.34);
+
+  --sa-chart-grid: rgba(255, 255, 255, 0.08);
+  --sa-chart-canvas: #0f161f;
+  --sa-chart-dot: rgba(148, 179, 209, 0.16);
+  --sa-chart-edge: #6f95b8;
+  --sa-chart-branch: #d9a857;
+  --sa-funnel-1: #5a7791;
+  --sa-funnel-2: #4c7ba3;
+  --sa-funnel-3: #356d9c;
+  --sa-funnel-4: #d9aa43;
+
+  --sa-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --sa-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --sa-shadow-shell: 0 12px 36px rgba(0, 0, 0, 0.4);
+  --sa-shadow-pop: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --sa-ring-focus: 0 0 0 3px rgba(106, 164, 222, 0.26);
+  --accent-foreground: var(--sa-ink-primary);
+}
+
+/* HelloToSold 品牌在暗黑模式下的专属强调蓝 */
+:root[data-brand="hellotosold"].dark {
+  --sa-brand-navy: #1d3a63;
+  --sa-brand-navy-hover: #25497d;
+  --sa-brand-primary: #4f86f7;
+  --sa-brand-primary-hover: #6495f9;
+  --sa-brand-accent: #6e9bfa;
+  --sa-brand-soft: rgba(79, 134, 247, 0.18);
+  --sa-brand-soft-border: rgba(110, 155, 250, 0.36);
+}

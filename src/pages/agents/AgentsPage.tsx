@@ -26,6 +26,7 @@ export function AgentsPage({
         assets={assets}
         onBack={() => navigate(`/agents${search}`)}
         onOpenOnboarding={() => navigate(`/onboarding?mock=1&preset=zlkt`)}
+        onGoInbox={() => navigate(`/inbox${search}`)}
       />
     );
   }
@@ -35,6 +36,7 @@ export function AgentsPage({
       scenario={scenario}
       agents={agents}
       onRecruit={() => navigate(`/onboarding${search}`)}
+      onOpenPreTraining={() => navigate(`/onboarding?mock=1&preset=zlkt`)}
       onOpenZlktDemo={() => navigate(`/onboarding?mock=1&preset=zlkt`)}
       onSelectAgent={(id) => navigate(`/agents/${id}${search}`)}
       onGoInbox={() => navigate(`/inbox${search}`)}

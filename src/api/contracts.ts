@@ -39,6 +39,15 @@ export interface AgentSummary {
   goals: string[];
   version: string;
   updatedAt: string;
+  theme?: "teal" | "blue" | "peach";
+  growthBucket?: "待培养" | "试用中" | "已上岗";
+  stageLabel?: string;
+  stageMeta?: string;
+  taskText?: string;
+  progress?: number;
+  cardStats?: Array<{ label: string; value: string }>;
+  peopleLabel?: string;
+  actionLabel?: string;
 }
 
 export interface SalesAccount {

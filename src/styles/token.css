@@ -69,6 +69,16 @@
   --sa-funnel-3: #235278;
   --sa-funnel-4: #f0be4a;
 
+  /* 6b. Portrait Card Backdrops（数字人肖像卡渐变底） */
+  --sa-portrait-teal-from: #dfe6ee;
+  --sa-portrait-teal-to: #f3f5f8;
+  --sa-portrait-blue-from: #e0eaf5;
+  --sa-portrait-blue-to: #f5f8fb;
+  --sa-portrait-peach-from: #f5e5d8;
+  --sa-portrait-peach-to: #fbf6f1;
+  --sa-portrait-glow: rgba(255, 255, 255, 0.34);
+  --sa-portrait-pill-bg: rgba(255, 255, 255, 0.94);
+
   /* 7. Elevation, Radii & Dimensions */
   --sa-shadow-xs: 0 1px 2px rgba(23, 43, 58, 0.04);
   --sa-shadow-card: 0 4px 16px rgba(36, 59, 66, 0.055);
@@ -186,6 +196,15 @@
   --sa-funnel-2: #4c7ba3;
   --sa-funnel-3: #356d9c;
   --sa-funnel-4: #d9aa43;
+
+  --sa-portrait-teal-from: #1a2836;
+  --sa-portrait-teal-to: #141e29;
+  --sa-portrait-blue-from: #182a40;
+  --sa-portrait-blue-to: #131f2e;
+  --sa-portrait-peach-from: #2d231d;
+  --sa-portrait-peach-to: #1d1816;
+  --sa-portrait-glow: rgba(255, 255, 255, 0.06);
+  --sa-portrait-pill-bg: rgba(18, 26, 35, 0.88);
 
   --sa-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
   --sa-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
